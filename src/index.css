@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Finum-Inspired Corporate Colors */
+    
+    /* Core Colors */
+    --background: 180 30% 97%;
+    --foreground: 200 15% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 15% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 15% 20%;
+
+    /* Primary: Finum Turquoise/Mint */
+    --primary: 170 40% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Warm Gray */
+    --secondary: 30 8% 93%;
+    --secondary-foreground: 200 15% 20%;
+
+    /* Muted */
+    --muted: 180 15% 94%;
+    --muted-foreground: 200 10% 45%;
+
+    /* Accent: Darker Turquoise */
+    --accent: 170 50% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 85% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 15% 88%;
+    --input: 180 15% 88%;
+    --ring: 170 40% 50%;
+
+    --radius: 0.75rem;
+
+    /* Finum Brand Gradients */
+    --gradient-finum: linear-gradient(135deg, hsl(170 45% 52%), hsl(180 50% 65%));
+    --gradient-product: linear-gradient(to bottom, hsl(180 30% 98%), hsl(170 25% 94%));
+    --gradient-production: linear-gradient(135deg, hsl(0 75% 55%), hsl(0 0% 20%));
+    --gradient-administration: linear-gradient(135deg, hsl(0 0% 20%), hsl(0 0% 40%));
+    
+    /* Shadows */
+    --shadow-card: 0 2px 12px hsl(170 30% 40% / 0.08);
+    --shadow-product: 0 4px 20px hsl(170 30% 40% / 0.12);
+  }
+
+  .dark {
+    --background: 0 0% 12%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 75% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 0 85% 64%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 75% 50%;
+    
+    --gradient-production: linear-gradient(135deg, hsl(0 75% 55%), hsl(0 0% 20%));
+    --gradient-administration: linear-gradient(135deg, hsl(0 0% 20%), hsl(0 0% 40%));
+    
+    --shadow-card: 0 2px 8px hsl(0 0% 0% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+}
+
+@layer components {
+  /* Split Screen Animation */
+  .split-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    animation: splitLeft 2.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+
+  .split-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    animation: splitRight 2.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+
+  @keyframes splitLeft {
+    0% { 
+      transform: translateX(0);
+    }
+    60% { 
+      transform: translateX(0);
+    }
+    100% { 
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes splitRight {
+    0% { 
+      transform: translateX(0);
+    }
+    60% { 
+      transform: translateX(0);
+    }
+    100% { 
+      transform: translateX(100%);
+    }
+  }
+
+  /* Center Logo Animation */
+  .logo-center-animation {
+    animation: logoScale 3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+
+  @keyframes logoScale {
+    0% { 
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    20% { 
+      opacity: 1;
+      transform: scale(1.1);
+    }
+    40% { 
+      opacity: 1;
+      transform: scale(1);
+    }
+    60% { 
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% { 
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  }
+
+  /* Product Float Animation */
+  .product-float {
+    animation: productFloat 20s ease-in-out infinite;
+  }
+
+  @keyframes productFloat {
+    0%, 100% { 
+      transform: translateY(0) translateX(0) rotate(0deg);
+    }
+    25% { 
+      transform: translateY(-20px) translateX(10px) rotate(5deg);
+    }
+    50% { 
+      transform: translateY(-10px) translateX(-10px) rotate(-3deg);
+    }
+    75% { 
+      transform: translateY(-30px) translateX(5px) rotate(2deg);
+    }
+  }
+
+  /* Product Fade In */
+  .product-fade-in {
+    animation: productFadeIn 1.5s ease-out forwards;
+  }
+
+  @keyframes productFadeIn {
+    from { 
+      opacity: 0;
+      transform: translateY(50px) scale(0.8);
+    }
+    to { 
+      opacity: 0.15;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Fade In Animation */
+  .fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slide-infinite {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-slide-infinite {
+    animation: slide-infinite 40s linear infinite;
+  }
+
+  .animate-slide-infinite:hover {
+    animation-play-state: paused;
+  }
+}
