@@ -1,0 +1,93 @@
+trigger:
+  - main
+
+pr:
+  - main
+
+pool:
+  name: 'Self-Hosted'
+
+variables:
+  nodeVersion: '22.15.0'
+  npmVersion: '9.8.1'
+
+stages:
+  - stage: Setup
+    displayName: 'Environment Setup'
+    jobs:
+      - job: InstallDependencies
+        displayName: 'Install Dependencies'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(nodeVersion)
+            displayName: 'Install Node.js'
+
+          - task: Npm@1
+            inputs:
+              command: 'install'
+            displayName: 'npm install'
+
+  - stage: Build
+    displayName: 'Build Application'
+    dependsOn: Setup
+    jobs:
+      - job: BuildProject
+        displayName: 'Build with Vite'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(nodeVersion)
+
+          - task: Npm@1
+            inputs:
+              command: 'install'
+
+          - script: npm run build
+            displayName: 'Build application'
+
+          - script: npm run lint
+            displayName: 'Run ESLint'
+            continueOnError: true
+
+  - stage: DeployStaging
+    displayName: 'Deploy to Staging'
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
+    jobs:
+      - job: DeployToStaging
+        displayName: 'Deploy Edge Functions to Staging'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(nodeVersion)
+
+          - task: Npm@1
+            inputs:
+              command: 'install'
+
+          - script: |
+              echo "Deploying Edge Functions to Supabase staging environment..."
+              echo "Manual step: Deploy via Supabase Dashboard"
+            displayName: 'Deploy to Supabase Staging'
+
+  - stage: DeployProduction
+    displayName: 'Deploy to Production'
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - job: DeployToProduction
+        displayName: 'Deploy Edge Functions to Production'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(nodeVersion)
+
+          - task: Npm@1
+            inputs:
+              command: 'install'
+
+          - script: |
+              echo "Production deployment requires manual verification"
+              echo "Follow: DEPLOY_SUPABASE_DASHBOARD.md"
+            displayName: 'Prepare Production Deployment'

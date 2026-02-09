@@ -1,0 +1,64 @@
+project_id = "flpbqdzarplajsnuutha"
+
+[functions.trigger-n8n-workflow]
+verify_jwt = false
+
+[functions.security-scan-scheduler]
+verify_jwt = false
+
+[functions.generate-profile-suggestions]
+verify_jwt = true
+
+[functions.send-notification]
+verify_jwt = true
+
+[functions.shopify-order-sync-scheduler]
+verify_jwt = false
+
+[functions.send-invitation]
+verify_jwt = true
+
+[functions.scan-receipt]
+verify_jwt = true
+
+[functions.eudr-create-lot]
+verify_jwt = true
+
+[functions.bc-sync]
+verify_jwt = true
+
+[functions.bc-sync-scheduler]
+verify_jwt = false
+
+[functions.bc-ai-orchestrator]
+verify_jwt = true
+
+[functions.bc-webhook-receiver]
+verify_jwt = false
+
+[functions.sync-shopify-orders]
+verify_jwt = true
+
+[functions.process-shopify-orders-to-bc]
+verify_jwt = true
+
+[functions.notify-webhook-failure]
+verify_jwt = false
+
+[functions.import-bc-products]
+verify_jwt = true
+
+[functions.bc-odata-proxy]
+verify_jwt = true
+
+[functions.bc-ai-query]
+verify_jwt = true
+
+[functions.bc-sync-data]
+verify_jwt = true
+
+[functions.integration-diagnostics]
+verify_jwt = true
+
+[functions.sync-bc-document]
+verify_jwt = true
